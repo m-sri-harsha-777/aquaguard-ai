@@ -1,0 +1,117 @@
+{
+  "best_model": "Random Forest",
+  "threshold": 0.500495238095238,
+  "cross_validation": {
+    "Baseline (always unsafe)": {
+      "accuracy": 0.6099236641221374,
+      "f1_safe": 0.0,
+      "precision_safe": 0.0,
+      "recall_safe": 0.0,
+      "recall_unsafe": 1.0,
+      "roc_auc": 0.5
+    },
+    "Logistic Regression": {
+      "accuracy": 0.6099236641221374,
+      "f1_safe": 0.0,
+      "precision_safe": 0.0,
+      "recall_safe": 0.0,
+      "recall_unsafe": 1.0,
+      "roc_auc": 0.4756924629367924
+    },
+    "Decision Tree": {
+      "accuracy": 0.6297709923664122,
+      "f1_safe": 0.2940320232896652,
+      "precision_safe": 0.5738636363636364,
+      "recall_safe": 0.19765166340508805,
+      "recall_unsafe": 0.9061326658322904,
+      "roc_auc": 0.5847151160085136
+    },
+    "SVM": {
+      "accuracy": 0.6797709923664123,
+      "f1_safe": 0.41695621959694235,
+      "precision_safe": 0.7194244604316546,
+      "recall_safe": 0.29354207436399216,
+      "recall_unsafe": 0.9267834793491865,
+      "roc_auc": 0.702250121849964
+    },
+    "Random Forest": {
+      "accuracy": 0.6782442748091603,
+      "f1_safe": 0.4464871963230466,
+      "precision_safe": 0.6786427145708582,
+      "recall_safe": 0.33268101761252444,
+      "recall_unsafe": 0.8992490613266583,
+      "roc_auc": 0.6917058137740668
+    },
+    "XGBoost": {
+      "accuracy": 0.6648854961832061,
+      "f1_safe": 0.4704463208685163,
+      "precision_safe": 0.6132075471698113,
+      "recall_safe": 0.3816046966731898,
+      "recall_unsafe": 0.8460575719649562,
+      "roc_auc": 0.671253695299163
+    }
+  },
+  "test": {
+    "default_0.5": {
+      "accuracy": 0.6707317073170732,
+      "f1_safe": 0.44041450777202074,
+      "precision_safe": 0.6538461538461539,
+      "recall_safe": 0.33203125,
+      "recall_unsafe": 0.8875,
+      "roc_auc": 0.6665576171875
+    },
+    "cautious": {
+      "accuracy": 0.6707317073170732,
+      "f1_safe": 0.44041450777202074,
+      "precision_safe": 0.6538461538461539,
+      "recall_safe": 0.33203125,
+      "recall_unsafe": 0.8875,
+      "roc_auc": 0.6665576171875
+    }
+  },
+  "dataset": {
+    "samples": 3276,
+    "safe": 1278,
+    "unsafe": 1998,
+    "train": 2620,
+    "test": 656,
+    "missing": {
+      "ph": 491,
+      "Sulfate": 781,
+      "Trihalomethanes": 162
+    }
+  },
+  "medians": {
+    "ph": 7.035036795196814,
+    "Hardness": 196.92806093779083,
+    "Solids": 20866.335842223954,
+    "Chloramines": 7.118161983426347,
+    "Sulfate": 333.073545745888,
+    "Conductivity": 424.94133573042495,
+    "Organic_carbon": 14.214779561341032,
+    "Trihalomethanes": 66.56570894421057,
+    "Turbidity": 3.9696018473949692
+  },
+  "min": {
+    "ph": 0.22749905020219874,
+    "Hardness": 47.432,
+    "Solids": 320.942611274359,
+    "Chloramines": 0.3520000000000003,
+    "Sulfate": 129.00000000000003,
+    "Conductivity": 181.483753985146,
+    "Organic_carbon": 2.1999999999999886,
+    "Trihalomethanes": 0.7379999999999995,
+    "Turbidity": 1.4922066153042484
+  },
+  "max": {
+    "ph": 13.541240236567981,
+    "Hardness": 323.124,
+    "Solids": 61227.19600771213,
+    "Chloramines": 13.043806107761025,
+    "Sulfate": 481.03064230599716,
+    "Conductivity": 753.3426195583046,
+    "Organic_carbon": 27.00670661116601,
+    "Trihalomethanes": 124.0,
+    "Turbidity": 6.739
+  }
+}
