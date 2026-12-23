@@ -1,0 +1,36 @@
+<svg class="droplet" viewBox="0 0 520 520" role="img" aria-label="Water droplet protected by a shield, with circuit lines and orbiting data points">
+  <defs>
+    <radialGradient id="body" cx=".36" cy=".62" r=".75"><stop stop-color="#C9F6FC"/><stop offset=".28" stop-color="#73DCEB"/><stop offset=".62" stop-color="#168BCE"/><stop offset="1" stop-color="#0B3F86"/></radialGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".9"/><stop offset=".5" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#73DCEB" stop-opacity=".8"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".97"/><stop offset="1" stop-color="#DDF5FB" stop-opacity=".75"/></linearGradient>
+    <linearGradient id="tick" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#168BCE"/><stop offset="1" stop-color="#082B59"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#73DCEB" stop-opacity=".5"/><stop offset="1" stop-color="#73DCEB" stop-opacity="0"/></radialGradient>
+    <clipPath id="dropClip"><path d="M260 42C260 42 126 208 126 312a134 134 0 0 0 268 0C394 208 260 42 260 42Z"/></clipPath>
+    <path id="orbit" d="M40 318a220 62 0 1 0 440 0a220 62 0 1 0-440 0"/>
+  </defs>
+  <circle cx="260" cy="290" r="235" fill="url(#glow)"/>
+  <g fill="none" stroke="#73DCEB"><ellipse class="ripple" cx="260" cy="478" rx="96" ry="14"/><ellipse class="ripple r2" cx="260" cy="478" rx="150" ry="23"/></g>
+  <g transform="rotate(-12 260 318)"><path d="M40 318a220 62 0 0 1 440 0" fill="none" stroke="#73DCEB" stroke-opacity=".45" stroke-width="2"/></g>
+  <g class="float">
+    <g clip-path="url(#dropClip)">
+      <rect x="110" y="30" width="300" height="430" fill="url(#body)"/>
+      <path class="wave" d="M-20 352q45-26 90 0t90 0 90 0 90 0 90 0 90 0 90 0v140H-20Z" fill="#082B59" opacity=".26"/>
+      <path class="wave w2" d="M-20 374q45-22 90 0t90 0 90 0 90 0 90 0 90 0 90 0v140H-20Z" fill="#1264C8" opacity=".34"/>
+      <g class="circuit" fill="none" stroke="#fff" stroke-width="2" stroke-opacity=".62"><path d="M260 236v-62l-18-18v-26M284 240v-40l16-16M204 290h-30l-16-16M204 330h-24l-18 18M316 290h28l18-18M316 330h26l16 16M240 384v24l-18 16M282 384v24l18 16"/></g>
+      <g fill="#fff"><circle cx="242" cy="127" r="4"/><circle cx="302" cy="182" r="4"/><circle cx="156" cy="272" r="4"/><circle cx="160" cy="350" r="4"/><circle cx="364" cy="270" r="4"/><circle cx="360" cy="348" r="4"/><circle cx="220" cy="426" r="4"/><circle cx="302" cy="426" r="4"/></g>
+    </g>
+    <path d="M260 42C260 42 126 208 126 312a134 134 0 0 0 268 0C394 208 260 42 260 42Z" fill="none" stroke="url(#rim)" stroke-width="3"/>
+    <path d="M222 124C188 172 158 226 150 262" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".6"/>
+    <path d="M260 230c20 16 42 23 64 24v50c0 42-26 70-64 86-38-16-64-44-64-86v-50c22-1 44-8 64-24Z" fill="#082B59" opacity=".22" transform="translate(6 9)"/>
+    <path d="M260 230c20 16 42 23 64 24v50c0 42-26 70-64 86-38-16-64-44-64-86v-50c22-1 44-8 64-24Z" fill="url(#glass)" stroke="#fff" stroke-width="2"/>
+    <path d="m232 310 20 21 38-43" fill="none" stroke="url(#tick)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="rotate(-12 260 318)">
+    <path d="M480 318a220 62 0 0 1-440 0" fill="none" stroke="#C9F6FC" stroke-width="2"/>
+    <g class="orbiters">
+      <circle r="7" fill="#fff"><animateMotion dur="13s" repeatCount="indefinite"><mpath href="#orbit"/></animateMotion></circle>
+      <circle r="6" fill="#19B978"><animateMotion dur="13s" begin="-4.3s" repeatCount="indefinite"><mpath href="#orbit"/></animateMotion></circle>
+      <circle r="6" fill="#73DCEB"><animateMotion dur="13s" begin="-8.6s" repeatCount="indefinite"><mpath href="#orbit"/></animateMotion></circle>
+    </g>
+  </g>
+</svg>

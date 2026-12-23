@@ -1,0 +1,314 @@
+{% set nav_links = [("home","Home"),("about","About"),("parameters","Water Parameters"),("prediction","Prediction"),("dashboard","Dashboard"),("contact","Project" if public else "Contact")] %}
+{% macro pct(value) %}{{ "{:.0%}".format(value) }}{% endmacro %}
+{% macro section_head(title, text="") %}
+<div class="section-head reveal"><h2>{{ title }}</h2>{% if text %}<p>{{ text }}</p>{% endif %}</div>
+{% endmacro %}
+{% macro logo() %}<svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2S5 14 5 20.500a11 10.500 0 0 0 22 0C27 14 16 2 16 2Z" fill="#5E9BD9"/><path d="M16 2S5 14 5 20.500a11 10.500 0 0 0 11 10.500Z" fill="#E8EEF6" opacity=".4"/><path d="m11 20 3.600 3.600L21.500 16.500" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>{% endmacro %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.brand }} | {{ site.project_name }}</title>
+  <meta name="description" content="Predict whether a water sample is potable from nine water quality readings.">
+  <meta name="theme-color" content="#0D1B2A">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2S5 14 5 20.500a11 10.500 0 0 0 22 0C27 14 16 2 16 2Z' fill='%235E9BD9'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap-icons.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/depth.css') }}">
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<a class="skip-link" href="#prediction">Skip to the water test</a>
+
+<nav class="navbar navbar-expand-xl fixed-top" data-bs-theme="dark" aria-label="Main">
+  <div class="container">
+    <a class="navbar-brand" href="#home">{{ logo() }}{{ site.brand }}</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navLinks" aria-controls="navLinks" aria-expanded="false" aria-label="Toggle menu"><i class="bi bi-list"></i></button>
+    <div class="collapse navbar-collapse" id="navLinks">
+      <ul class="navbar-nav mx-auto">
+        {% for id, label in nav_links %}
+        <li class="nav-item"><a class="nav-link" href="#{{ id }}">{{ label }}</a></li>
+        {% endfor %}
+      </ul>
+      <a class="btn btn-aqua" href="#prediction">Predict Water Quality</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+<header class="hero" id="home">
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-6">
+        <h1>Is Your Drinking Water <strong>Safe?</strong></h1>
+        <p class="lead">Discover the quality of your drinking water with the power of Artificial Intelligence and Machine Learning.</p>
+        <div class="d-flex flex-wrap gap-3">
+          <a class="btn btn-aqua btn-lg" href="#prediction">Test Water Quality</a>
+          <a class="btn btn-glass btn-lg" href="#about">Explore Features</a>
+        </div>
+      </div>
+      <div class="col-lg-6"><div class="drop-slot">{% include "droplet.svg" %}</div></div>
+    </div>
+  </div>
+</header>
+
+<section class="soft" id="about">
+  <div class="container">
+    {{ section_head("Intelligent Water Quality Analysis", site.brand ~ " is a Machine Learning-based system designed to predict drinking water potability by analyzing important physical and chemical water quality parameters. It helps users identify potentially unsafe water through intelligent data analysis.") }}
+    <ul class="features">
+      {% for icon, title, text in [
+        ("cpu","AI-Powered Prediction","A trained model classifies each sample as potable or non-potable in moments."),
+        ("droplet","Smart Water Analysis","Nine physical and chemical readings are weighed together, not one at a time."),
+        ("bar-chart-line","Data-Driven Insights","Every result is saved, so the dashboard shows how your samples compare.")] %}
+      <li class="reveal"><i class="bi bi-{{ icon }}" aria-hidden="true"></i><h3>{{ title }}</h3><p>{{ text }}</p></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="blue" id="parameters">
+  <div class="container">
+    {{ section_head("Water Quality Parameters", "The model reads these nine measurements. Turn the ring or pick a name to explore each one.") }}
+  </div>
+  <div class="ring-stage">
+    <ul class="ring">
+      {% for p in parameters %}
+      <li style="--i:{{ loop.index0 }}"><span class="icon"><i class="bi bi-{{ p.icon }}"></i></span><h3>{{ p.label }}</h3><span class="unit">{{ p.unit or "0 to 14" }}</span><p>{{ p.tooltip }}</p></li>
+      {% endfor %}
+    </ul>
+  </div>
+  <div class="container ring-controls">
+    <button class="round ring-back" type="button" aria-label="Previous reading"><i class="bi bi-arrow-left"></i></button>
+    <div class="ring-names" role="group" aria-label="Choose a reading">{% for p in parameters %}<button type="button" aria-pressed="false">{{ p.label }}</button>{% endfor %}</div>
+    <button class="round ring-next" type="button" aria-label="Next reading"><i class="bi bi-arrow-right"></i></button>
+  </div>
+</section>
+
+<section class="soft" id="how">
+  <div class="container">
+    {{ section_head("How It Works") }}
+    <ol class="steps">
+      {% for icon, title, text in [
+        ("pencil-square","Enter Water Parameters","Type in the nine readings from your water test."),
+        ("funnel","Data Preprocessing","Readings are checked, then scaled the same way as the training data."),
+        ("cpu","Machine Learning Analysis","The trained model scores the sample."),
+        ("shield-check","Potability Prediction","You see the predicted class and its score.")] %}
+      <li style="--i:{{ loop.index0 }}">
+        <div><h3><span class="step-number">Step {{ loop.index }}</span>{{ title }}</h3><p>{{ text }}</p></div>
+        <div class="cube-stage" aria-hidden="true"><div class="cube">{% for _ in range(6) %}<span><i class="bi bi-{{ icon }}"></i></span>{% endfor %}</div></div>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="blue deep" id="prediction">
+  <div class="container">
+    {{ section_head("Test Your Water Quality", "Enter all nine readings. The trained model analyzes them and returns a prediction.") }}
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <form class="panel" id="predictForm" novalidate>
+          <div class="row g-3">
+            {% for p in parameters %}
+            <div class="col-sm-6 col-md-4">
+              <div class="label-row">
+                <label for="f-{{ p.key }}">{{ p.label }}</label>
+                <button type="button" class="tip" data-bs-toggle="tooltip" data-bs-title="{{ p.tooltip }}" aria-label="About {{ p.label }}"><i class="bi bi-info-circle"></i></button>
+              </div>
+              <div class="input-group">
+                <input class="form-control" id="f-{{ p.key }}" name="{{ p.key }}" data-label="{{ p.label }}" type="number" inputmode="decimal" step="any" min="0" max="{{ p.maximum }}" required aria-describedby="e-{{ p.key }}"{% if info %} placeholder="e.g. {{ '{:.1f}'.format(info.medians[p.key]) }}"{% endif %}>
+                {% if p.unit %}<span class="input-group-text">{{ p.unit }}</span>{% endif %}
+              </div>
+              <div class="field-error" id="e-{{ p.key }}"></div>
+            </div>
+            {% endfor %}
+          </div>
+          <div class="form-alert" id="formAlert" role="alert" hidden></div>
+          <button class="btn btn-analyze" type="submit"><span class="drop-loader" aria-hidden="true"></span><span class="button-text">ANALYZE WATER QUALITY</span></button>
+          <div class="form-tools">
+            <span class="examples">Try an unseen sample the model calls <button class="link-button" type="button" data-sample="potable">potable</button> or <button class="link-button" type="button" data-sample="non-potable">non-potable</button></span>
+            <button class="link-button" type="reset"><i class="bi bi-x-lg"></i> Clear</button>
+          </div>
+        </form>
+      </div>
+      <div class="col-lg-4">
+        <div class="result-panel tilt" id="result" data-state="empty" aria-live="polite">
+          <div class="state empty"><i class="bi bi-droplet"></i><h3>Your result appears here</h3><p>Fill in the form and select Analyze Water Quality.</p></div>
+          <div class="state loading"><div class="big-drop"></div><h3>Analyzing your sample</h3></div>
+          <div class="state error"><i class="bi bi-wifi-off"></i><h3>No prediction made</h3><p id="resultError"></p></div>
+          <div class="state done">
+            <div class="verdict-buttons" aria-hidden="true">
+              <span class="verdict-button yes"><i class="bi bi-check-circle-fill"></i>POTABLE</span>
+              <span class="verdict-button no"><i class="bi bi-x-circle-fill"></i>NON-POTABLE</span>
+            </div>
+            <h3 class="visually-hidden" id="resultTitle"></h3>
+            <p id="resultMessage"></p>
+            <dl><div><dt>Predicted class</dt><dd id="resultClass"></dd></div><div><dt>Potable score</dt><dd id="resultScore"></dd></div></dl>
+            <div class="meter" aria-hidden="true"><span id="meterFill"></span><i id="meterMark"></i></div>
+            <p class="small" id="resultNote"></p>
+            <p class="small range-warning" id="rangeWarning" hidden></p>
+            <p class="small range-warning" id="guideWarning" hidden></p>
+            <p class="truth" id="truth" hidden></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row g-4 insight" id="insight" hidden>
+      <div class="col-lg-7"><div class="tile h-100">
+        <h3>Why this result?</h3>
+        <p class="chart-note">Each bar shows how much a reading moved the score, compared with a typical value for that reading. Select a reading to explore it.</p>
+        <div class="reason-key" aria-hidden="true"><span>Towards non-potable</span><span>Towards potable</span></div>
+        <div class="reasons" id="reasons"></div>
+        <p class="chart-note" id="guideSummary"></p>
+      </div></div>
+      <div class="col-lg-5"><div class="tile h-100 whatif">
+        <h3>What if <span id="whatName"></span> changed?</h3>
+        <p class="chart-note">Move the slider. The other eight readings stay the same.</p>
+        <div class="what-now"><div><span>Reading</span><strong id="whatValue"></strong></div><div><span>Potable score</span><strong id="whatScore"></strong></div><b id="whatVerdict"></b></div>
+        <div class="chart-box"><canvas id="whatChart" role="img" aria-label="Line chart of the potable score as this reading changes"></canvas></div>
+        <input class="slider" id="whatSlider" type="range" min="0" step="1" aria-labelledby="whatName">
+        <p class="chart-note">These are the model's own scores. They show how it behaves, not how to treat water.</p>
+        <div class="form-alert" id="whatError" role="alert" hidden></div>
+      </div></div>
+    </div>
+    <p class="disclaimer">This is a screening tool, not a safety certificate. It does not measure bacteria, lead or arsenic. Always confirm with a laboratory test before drinking.</p>
+  </div>
+</section>
+
+<section class="soft" id="dashboard">
+  <div class="container">
+    {{ section_head("Dashboard", "Live figures from predictions made on this website" ~ (" by all visitors." if public else ".")) }}
+    <div class="form-alert" id="statsError" role="alert" hidden></div>
+    <div class="row g-3 g-lg-4 mb-4">
+      {% for id, icon, label in [("total","droplet","Samples analyzed"),("potable","check-circle","Potable predictions"),("non_potable","exclamation-triangle","Non-potable predictions"),("accuracy","bullseye","Model accuracy on test data")] %}
+      <div class="col-6 col-lg-3"><div class="kpi reveal tilt"><i class="bi bi-{{ icon }}"></i><strong id="kpi-{{ id }}">–</strong><span>{{ label }}</span></div></div>
+      {% endfor %}
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-4"><div class="tile chart-card">
+        <h3>Potable vs non-potable</h3>
+        <div class="chart-box"><canvas id="pieChart" role="img" aria-label="Pie chart of potable and non-potable predictions"></canvas><p class="chart-empty">No predictions yet</p></div>
+      </div></div>
+      <div class="col-lg-8"><div class="tile chart-card">
+        <div class="chart-title">
+          <h3>Readings compared with typical values</h3>
+          <div class="toggle" role="group" aria-label="Readings to show"><button type="button" data-view="latest" aria-pressed="true">Latest</button><button type="button" data-view="average" aria-pressed="false">Average</button></div>
+        </div>
+        <div class="chart-box"><canvas id="barChart" role="img" aria-label="Bar chart of each reading as a percentage of its typical value in the training data"></canvas><p class="chart-empty">No predictions yet</p></div>
+        <p class="chart-note">100% is the middle (median) value in the training data, not a safety limit.</p>
+      </div></div>
+      <div class="col-lg-7"><div class="tile chart-card">
+        <h3>Prediction history</h3>
+        <div class="chart-box"><canvas id="historyChart" role="img" aria-label="Line chart of the potable score for the last 20 predictions"></canvas><p class="chart-empty">No predictions yet</p></div>
+        <p class="chart-note">Potable score for the last 20 samples. Circles are potable and triangles are non-potable. The dashed line is the cut-off.</p>
+      </div></div>
+      <div class="col-lg-5"><div class="tile chart-card">
+        <h3>Recent predictions</h3>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Recent predictions"><table><thead><tr><th>Time</th><th>Result</th><th class="num">Score</th></tr></thead><tbody id="historyRows"></tbody></table></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="blue" id="model">
+  <div class="container">
+    {{ section_head("Inside the Machine Learning Model") }}
+    {% if info %}
+    {% set d = info.dataset %}{% set t = info.test.cautious %}
+    <div class="row g-4">
+      <div class="col-lg-7"><div class="tile h-100 reveal">
+        <h3>Algorithms we trained and compared</h3>
+        <ul class="algorithms">
+          {% for name, icon, text, s in algorithms %}
+          <li><span class="icon"><i class="bi bi-{{ icon }}"></i></span><div><strong>{{ name }}</strong>{% if name == info.best_model %} <span class="badge-used">Used on this website</span>{% endif %}<p>{{ text }}</p></div></li>
+          {% endfor %}
+        </ul>
+      </div></div>
+      <div class="col-lg-5"><div class="tile h-100 reveal">
+        <h3>How it was built</h3>
+        <dl class="facts">
+          <dt>Dataset</dt><dd>{{ "{:,}".format(d.samples) }} samples from the public Water Potability dataset: {{ "{:,}".format(d.safe) }} potable and {{ "{:,}".format(d.unsafe) }} non-potable.</dd>
+          <dt>Preprocessing</dt><dd>Missing values ({% for k, v in d.missing.items() %}{{ "pH" if k == "ph" else k }} {{ v }}{{ ", " if not loop.last }}{% endfor %}) are filled with the training median. All readings are then scaled.</dd>
+          <dt>Training and testing</dt><dd>{{ "{:,}".format(d.train) }} samples for training and {{ d.test }} kept aside for the final test, with the same class balance in both.</dd>
+          <dt>Evaluation</dt><dd>Models were compared using 5-fold cross-validation on the training samples only.</dd>
+        </dl>
+      </div></div>
+      <div class="col-12"><div class="tile reveal">
+        <h3>{{ info.best_model }} on {{ d.test }} unseen samples</h3>
+        <div class="metrics">
+          {% for label, value, text in [("Accuracy",t.accuracy,"of all predictions were correct"),("Precision",t.precision_safe,"of samples it called potable really were"),("Recall",t.recall_safe,"of potable samples were recognized"),("F1-score",t.f1_safe,"balance of precision and recall"),("Unsafe water caught",t.recall_unsafe,"of non-potable samples were flagged")] %}
+          <div><span>{{ label }}</span><strong>{{ pct(value) }}</strong><small>{{ text }}</small></div>
+          {% endfor %}
+        </div>
+        <p class="honest">Always answering "non-potable" would score {{ pct(d.unsafe / d.samples) }} accuracy, so this model is a modest improvement. It leans towards caution: it catches most unsafe water but also flags many potable samples.</p>
+        <h3 class="mt-4">Where it was right and wrong</h3>
+        <div class="outcomes">
+          <div class="good"><strong>{{ counts.caught }}</strong><span>non-potable samples caught</span></div>
+          <div class="bad"><strong>{{ counts.missed }}</strong><span>non-potable samples missed. This is the dangerous mistake.</span></div>
+          <div class="good"><strong>{{ counts.right }}</strong><span>potable samples recognized</span></div>
+          <div class="warn"><strong>{{ counts.flagged }}</strong><span>potable samples flagged by mistake</span></div>
+        </div>
+        <h3 class="mt-4">Cross-validation comparison</h3>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Algorithm comparison"><table>
+          <thead><tr><th>Algorithm</th><th class="num">Accuracy</th><th class="num">Precision</th><th class="num">Recall</th><th class="num">F1-score</th></tr></thead>
+          <tbody>
+            {% for name, icon, text, s in algorithms %}
+            <tr{% if name == info.best_model %} class="chosen"{% endif %}><td>{{ name }}</td><td class="num">{{ pct(s.accuracy) }}</td><td class="num">{{ pct(s.precision_safe) }}</td><td class="num">{{ pct(s.recall_safe) }}</td><td class="num">{{ pct(s.f1_safe) }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table></div>
+        <p class="chart-note">Precision, recall and F1-score are for the potable class. A 0% row means the algorithm never correctly identified a potable sample.</p>
+      </div></div>
+    </div>
+    {% else %}
+    <div class="tile"><p class="mb-0">The trained model isn't loaded, so there are no results to show. Run train.py, then restart the server.</p></div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="soft" id="contact">
+  <div class="container">
+    {% if public %}{{ section_head("About the Project") }}{% else %}{{ section_head("Contact Us", "Questions or feedback about the project? Send us a message.") }}{% endif %}
+    <div class="row g-4">
+      <div class="col-lg-5"><div class="project-card h-100 tilt">
+        {{ logo() }}<h3>{{ site.brand }}</h3><p>{{ site.project_name }}</p>
+        <dl>
+          {% if site.team_members %}<dt><i class="bi bi-people"></i> Team</dt><dd>{{ site.team_members | join(", ") }}</dd>{% endif %}
+          {% if site.college %}<dt><i class="bi bi-mortarboard"></i> College</dt><dd>{{ site.college }}</dd>{% endif %}
+          <dt><i class="bi bi-database"></i> Data</dt><dd>Public Water Potability dataset</dd>
+          <dt><i class="bi bi-code-slash"></i> Built with</dt><dd>Python, Flask, scikit-learn, SQLite, JavaScript and WebGL</dd>
+        </dl>
+      </div></div>
+      {% if not public %}<div class="col-lg-7"><form class="panel" id="contactForm" novalidate>
+        <label for="email">Email</label>
+        <input class="form-control" id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" aria-describedby="e-email">
+        <div class="field-error" id="e-email"></div>
+        <label class="mt-3" for="message">Message</label>
+        <textarea class="form-control" id="message" name="message" rows="5" maxlength="2000" placeholder="Write your message" aria-describedby="e-message"></textarea>
+        <div class="field-error" id="e-message"></div>
+        <div class="form-alert" id="contactAlert" role="status" hidden></div>
+        <button class="btn btn-royal mt-3" type="submit">Send Message</button>
+      </form></div>{% endif %}
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div><a class="navbar-brand" href="#home">{{ logo() }}<span>{{ site.brand }} – Intelligent Water Quality Prediction</span></a><p>Powered by Artificial Intelligence &amp; Machine Learning</p></div>
+      <nav aria-label="Footer">{% for id, label in nav_links + [("how","How It Works"),("model","ML Model")] %}<a href="#{{ id }}">{{ label }}</a>{% endfor %}</nav>
+    </div>
+    <p class="copyright">© {{ site.year }} {{ site.brand }}. All rights reserved.</p>
+  </div>
+</footer>
+<button class="motion" id="motionButton" type="button" aria-pressed="true">Motion</button>
+
+<script src="{{ url_for('static', filename='vendor/bootstrap.bundle.min.js') }}"></script>
+<script src="{{ url_for('static', filename='vendor/chart.umd.js') }}"></script>
+<script type="module" src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
