@@ -1,0 +1,160 @@
+/* 3D water design. Loaded after style.css: the page floats over the WebGL scene drawn by scene.js. */
+:root{--glass:rgba(13,27,42,.62);--edge:rgba(232,238,246,.2);--sheet:rgba(240,244,250,.96)}
+html{background:linear-gradient(#0D1B2A,#244667 60%,#0D1B2A) fixed;scroll-padding-top:12px}
+body{background:none;color:#fff}
+#scene{position:fixed;inset:0;width:100%;height:100%;z-index:-1;display:none}
+.gl #scene{display:block}
+.soft,.blue,.blue.deep,.hero{background:none;animation:none;color:#fff}
+.section-head p,.soft .section-head p{color:var(--on-blue)}
+h1{font-size:clamp(2.9rem,6.6vw,5.6rem);font-weight:300;letter-spacing:-.05em;line-height:1}
+h1 strong{font-weight:750}
+h2{font-size:clamp(2.2rem,5vw,3.9rem);font-weight:300;letter-spacing:-.045em;line-height:1.06;margin-bottom:18px}
+section{padding:clamp(84px,9vw,124px) 0}
+main>section{background:rgba(13,27,42,.26)}
+#about{background:linear-gradient(transparent,rgba(13,27,42,.26) 45%)}
+
+/* Floating navigation */
+.navbar{position:fixed;top:14px;left:50%;translate:-50% 0;width:min(1240px,calc(100% - 28px));padding:8px 6px;border:1px solid var(--edge);border-radius:22px;background:rgba(13,27,42,.74);backdrop-filter:blur(14px)}
+.navbar .btn-aqua{border-radius:15px}
+
+/* Hero */
+.hero{min-height:100svh;display:flex;align-items:center;padding:110px 0 60px;overflow:visible}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,27,42,.62),rgba(13,27,42,.25) 45%,transparent 62%)}
+.drop-slot{height:min(62vh,560px);display:grid;place-items:center}
+.gl .drop-slot .droplet{display:none}
+.particles{display:none}
+
+/* About: large type instead of cards */
+.features{list-style:none;margin:0;padding:0;border-top:1px solid var(--edge)}
+.features li{display:grid;grid-template-columns:auto 1.2fr 1fr;align-items:center;gap:clamp(18px,3vw,44px);padding:clamp(22px,3vw,38px) 4px;border-bottom:1px solid var(--edge);transition:opacity .6s,translate .6s,padding .35s,background .35s}
+.features h3{margin:0;font-size:clamp(1.6rem,3.6vw,3rem);font-weight:300;letter-spacing:-.04em}
+.features p{margin:0;color:var(--on-blue)}
+.features i{font-size:1.9rem;color:var(--aqua)}
+.features li:hover{padding-left:26px;background:linear-gradient(90deg,rgba(94,155,217,.2),transparent)}
+
+/* Nine readings on a turning ring */
+#parameters{overflow:clip}
+.ring-stage{--w:300px;--r:470px;height:400px;perspective:1500px;display:grid;place-items:center;cursor:grab;touch-action:pan-y;user-select:none}
+.ring-stage:active{cursor:grabbing}
+.ring{position:relative;width:var(--w);height:330px;margin:0;padding:0;list-style:none;transform-style:preserve-3d;transform:translateZ(calc(var(--r)*-1)) rotateX(-5deg) rotateY(var(--turn,0deg));transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.ring.dragging{transition:none}
+.ring li{position:absolute;inset:0;padding:28px;border-radius:28px;border:1px solid var(--edge);background:linear-gradient(155deg,#27496b,#13263a 62%);opacity:var(--fade,1);transform:rotateY(calc(var(--i)*40deg)) translateZ(var(--r));backface-visibility:hidden;transition:opacity .5s,background .5s,color .5s}
+.ring li.front{background:linear-gradient(155deg,#fff,#d5e3f3);color:var(--ink);box-shadow:0 30px 70px rgba(6,14,24,.5)}
+.ring .icon{width:62px;height:62px;border-radius:20px;font-size:1.8rem;box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -5px 0 rgba(13,27,42,.22),0 10px 20px rgba(13,27,42,.28)}
+.ring h3{font-size:1.6rem;margin:22px 0 2px}
+.ring .unit{display:inline-block;margin-bottom:12px}
+.ring p{margin:0;line-height:1.5}
+.ring-controls{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:22px}
+.ring-names{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:760px}
+.ring-names button,.round{border:1px solid var(--edge);border-radius:14px;background:var(--glass);color:#fff;font-weight:600;font-size:.92rem;padding:8px 14px}
+.ring-names [aria-pressed=true]{background:var(--aqua);color:var(--ink)}
+.round{flex:none;width:52px;height:52px;border-radius:50%;font-size:1.2rem;padding:0}
+.ring-names button:hover,.round:hover{border-color:#fff}
+
+/* How it works: cards that stack as you scroll, each with a turning cube */
+.steps{display:block;max-width:1000px;margin:0 auto}
+.steps li{position:sticky;top:calc(110px + var(--i)*20px);display:grid;grid-template-columns:1fr 260px;align-items:center;gap:30px;min-height:330px;margin-bottom:60px;padding:clamp(26px,4vw,52px);text-align:left;border:1px solid var(--edge);border-radius:34px;background:linear-gradient(140deg,#254a6e,#142a40 60%,#0D1B2A);box-shadow:0 -18px 50px rgba(6,14,24,.38)}
+.steps li:not(:last-child)::after{content:none}
+.steps h3{font-size:clamp(1.7rem,3.8vw,3rem);font-weight:300;letter-spacing:-.04em;margin:0 0 12px}
+.step-number{font-size:1rem;color:var(--aqua);margin-bottom:10px}
+.steps p{color:var(--on-blue);font-size:1.1rem;max-width:32em}
+.cube-stage{perspective:800px;display:grid;place-items:center;height:210px}
+.cube{position:relative;width:120px;height:120px;transform-style:preserve-3d;animation:spin 16s linear infinite}
+.cube span{position:absolute;inset:0;display:grid;place-items:center;font-size:3rem;color:#fff;border:1px solid rgba(232,238,246,.55);border-radius:14px;background:linear-gradient(140deg,rgba(94,155,217,.72),rgba(94,155,217,.24))}
+.cube span:nth-child(1){transform:translateZ(60px)}
+.cube span:nth-child(2){transform:rotateY(90deg) translateZ(60px)}
+.cube span:nth-child(3){transform:rotateY(180deg) translateZ(60px)}
+.cube span:nth-child(4){transform:rotateY(-90deg) translateZ(60px)}
+.cube span:nth-child(5){transform:rotateX(90deg) translateZ(60px)}
+.cube span:nth-child(6){transform:rotateX(-90deg) translateZ(60px)}
+@keyframes spin{from{transform:rotateX(-22deg) rotateY(0)}to{transform:rotateX(-22deg) rotateY(360deg)}}
+
+/* Panels: thick glass sheets that tilt towards the pointer */
+.tile,.panel{background:var(--sheet);border:1px solid #fff;border-radius:28px;box-shadow:0 2px 0 #b9c9dc,0 30px 60px rgba(6,14,24,.34)}
+.soft .panel{border-color:#fff;box-shadow:0 2px 0 #b9c9dc,0 30px 60px rgba(6,14,24,.34)}
+.tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out,opacity .6s,translate .6s}
+.kpi,.project-card{background:linear-gradient(150deg,rgba(48,88,126,.94),rgba(13,27,42,.94));border:1px solid var(--edge);border-radius:28px;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 24px 50px rgba(6,14,24,.36)}
+.kpi:hover{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.kpi strong{font-weight:300;font-size:clamp(2rem,5vw,3.6rem)}
+.metrics strong{font-weight:400;font-size:2.5rem}
+.result-panel{background:var(--glass);border-color:var(--edge)}
+.result-panel[data-state=potable],.result-panel[data-state=unsafe]{background:var(--sheet)}
+
+/* Real, pressable-looking keys */
+.btn-aqua,.btn-aqua:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 5px 0 #3a6fa6,0 16px 30px rgba(6,14,24,.32)}
+.navbar .btn-aqua,.navbar .btn-aqua:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 3px 0 #3a6fa6}
+.btn-analyze,.btn-analyze:hover{border-radius:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 6px 0 #050c14,0 20px 34px rgba(13,27,42,.34)!important}
+.btn:active,.btn-analyze:active{transform:translateY(4px)}
+.verdict-button{border-radius:20px;transition:background .3s,color .3s,box-shadow .3s,transform .3s}
+.verdict-button:not(:hover){box-shadow:none}
+[data-state] .verdict-button{box-shadow:inset 0 3px 7px rgba(13,27,42,.16)}
+[data-state=potable] .verdict-button.yes{transform:translateY(-4px);background:linear-gradient(#138a5b,#0c6c46);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 8px 0 #07472e,0 0 44px rgba(25,185,120,.6)}
+[data-state=unsafe] .verdict-button.no{transform:translateY(-4px);background:linear-gradient(#d2373f,#ad252c);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 8px 0 #74151a,0 0 44px rgba(229,72,77,.6)}
+.verdict-buttons{gap:20px;margin-bottom:28px}
+
+/* Why this result, what-if explorer and test outcomes */
+.insight{margin-top:0;animation:appear .5s}
+.examples{color:var(--muted)}
+.examples .link-button{text-decoration:underline;padding:6px 2px}
+.truth{margin-top:12px!important;padding:10px 12px;border-radius:12px;font-weight:600;font-size:.92rem}
+.truth.right{background:#E3F8EF;color:var(--green-ink)}
+.truth.wrong{background:#FDECEC;color:var(--red-ink)}
+.reason-key{display:flex;justify-content:space-between;width:42%;margin:14px 74px 4px auto;font-size:.76rem;font-weight:600;color:var(--muted)}
+.reason-key span{max-width:7em;line-height:1.2}
+.reason-key span:last-child{text-align:right}
+.reason{display:grid;grid-template-columns:1fr 42% 62px;align-items:center;gap:12px;width:100%;padding:8px 0;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);text-align:left}
+.reason:hover,.reason[aria-pressed=true]{background:rgba(94,155,217,.16)}
+.reason[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--aqua);border-radius:10px}
+.reason>span:first-child{padding-left:10px;line-height:1.35}
+.reason small{display:block;color:var(--muted)}
+.reason small.off{color:#7A4A00;font-weight:600}
+.reason .bar{position:relative;height:14px;background:linear-gradient(var(--muted),var(--muted)) center/1px 100% no-repeat}
+.reason .bar i{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--green);left:50%}
+.reason .bar i.minus{background:var(--red);left:auto;right:50%}
+.reason b{text-align:right;padding-right:8px;font-variant-numeric:tabular-nums;font-size:.92rem}
+.what-now{display:flex;align-items:flex-end;gap:24px;margin:16px 0 8px}
+.what-now span{display:block;font-size:.84rem;color:var(--muted)}
+.what-now strong{font-size:1.5rem;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.what-now b{margin-left:auto;padding:7px 12px;border-radius:12px;color:#fff;font-size:.86rem;background:#0E7A4F}
+.what-now b.n{background:#C62F36}
+.whatif .chart-box{height:210px}
+@media(min-width:992px){.whatif .chart-box{height:400px}}
+.slider{width:100%;accent-color:#2F6FB0;height:32px;margin-top:6px}
+.outcomes{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+.outcomes div{padding:16px;border-radius:16px;background:#E3F8EF;color:#0B4A31}
+.outcomes .bad{background:#FDE4E5;color:#7E1A20}
+.outcomes .warn{background:#FFF3DC;color:#5E3E00}
+.outcomes strong{display:block;font-size:2.4rem;font-weight:400;line-height:1.15}
+
+.motion{position:fixed;left:18px;bottom:18px;z-index:1020;display:flex;align-items:center;gap:9px;border:1px solid var(--edge);border-radius:16px;padding:9px 15px;background:rgba(13,27,42,.8);color:#fff;font-size:.9rem;font-weight:600}
+.motion::before{content:"";width:9px;height:9px;border-radius:50%;background:#8794a3}
+.motion[aria-pressed=true]::before{background:var(--aqua);box-shadow:0 0 10px var(--aqua)}
+footer{background:rgba(9,18,28,.86);padding-bottom:84px}
+.still *,.still *::before,.still *::after{animation:none!important;transition:none!important}
+.still .cube{transform:rotateX(-22deg) rotateY(32deg)}
+
+@media(max-width:1199px){.navbar-collapse{top:calc(100% + 8px);border-radius:20px;border:1px solid var(--edge)}}
+@media(max-width:991px){
+  .hero{align-items:flex-start;padding-top:120px}
+  .hero::before{background:linear-gradient(rgba(13,27,42,.6),rgba(13,27,42,.2) 60%,transparent)}
+  .drop-slot{height:38vh}
+}
+@media(max-width:991px){.outcomes{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){
+  .reason{grid-template-columns:1fr 34% 50px;gap:8px}
+  .reason-key{width:44%;margin-right:44px}
+  .what-now{flex-wrap:wrap;gap:12px 20px}
+  .features li{grid-template-columns:auto 1fr;gap:8px 18px}
+  .features p{grid-column:2}
+  .ring-stage{--w:250px;--r:400px}
+  .ring{height:340px}
+  .ring li{padding:22px}
+  .ring-controls{flex-wrap:wrap}
+  .ring-names{order:3}
+  .steps li{grid-template-columns:1fr;gap:4px;min-height:0;top:calc(92px + var(--i)*12px);border-radius:26px}
+  .cube-stage{height:150px;order:-1}
+  .cube{scale:.75}
+  body{position:relative}
+  .motion{position:absolute;left:12px;bottom:18px} /* at the foot of the page, so it never covers text */
+}
+@media(prefers-reduced-motion:reduce){.cube{transform:rotateX(-22deg) rotateY(32deg)}}
